@@ -2,17 +2,21 @@ import { WindowsGlyph, LinuxGlyph, AndroidGlyph } from "./PlatformIcons";
 import { ShieldIcon, BoltIcon, SlidersIcon, RefreshIcon, LockIcon, GaugeIcon } from "./IconSet";
 import "./App.css";
 
-// __INSTALLER_SIZE__ is injected at build time by reading the real file in
-// public/ (see vite.config.js), so the number on this page always matches
-// what's actually being shipped instead of going stale.
+// __INSTALLER_SIZE__ is injected at build time by reading a local file in
+// public/, if one exists there (see vite.config.js). Since the installer
+// is hosted externally (too large for git/Vercel), there's nothing local
+// to measure, so `size` below is set by hand instead. If you ever switch
+// back to hosting the file in public/, this will pick it up automatically.
 const measuredSize = typeof __INSTALLER_SIZE__ !== "undefined" ? __INSTALLER_SIZE__ : null;
 
 const RELEASE = {
   version: "1.0.0",
-  size: measuredSize || "Add installer to /public",
+  size: "106.5 MB",
   updated: "July 2026",
   requires: "Windows 10 / 11, 64-bit",
-  file: "/ASEADO_1.0.0_x64-setup.exe",
+  // Hosted on GitHub Releases since the installer is too large for a
+  // Vercel deployment or a git commit. Update this after each release.
+  file: "https://github.com/julhariemaddin/aseado-download-page/releases/download/v1.0.0/ASEADO_1.0.0_x64-setup.exe",
 };
 
 const PLATFORMS = [

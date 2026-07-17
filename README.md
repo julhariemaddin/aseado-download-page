@@ -5,23 +5,24 @@ shown as "coming soon".
 
 ## Before you deploy
 
-1. **Add the installer.** Drop your `.exe` into `public/` named
-   `ASEADO_1.0.0_x64-setup.exe` (matches `RELEASE.file` in `src/App.jsx`).
-   If your filename changes, update `RELEASE.file` to match.
+1. **Host the installer.** At ~150MB it's too large for git or a Vercel
+   deployment. Upload `ASEADO_1.0.0_x64-setup.exe` to GitHub Releases
+   instead:
+   - On your repo, go to **Releases → Draft a new release**
+   - Tag it (e.g. `v1.0.0`), attach the `.exe` as a release asset, publish
+   - Copy the asset's download URL, it looks like:
+     `https://github.com/yourname/aseado/releases/download/v1.0.0/ASEADO_1.0.0_x64-setup.exe`
+   - Paste that into `RELEASE.file` in `src/App.jsx`
 
-   The displayed file size is read straight from the real file at build
-   time (see `vite.config.js` and `scripts/installerSize.mjs`), so it
-   always matches what you're actually shipping. You never type it in by
-   hand. If the file isn't in `public/` yet, the page shows "Add installer
-   to /public" instead of a made-up number.
+   `RELEASE.size` is set by hand in the same object since there's no local
+   file to measure once it's hosted externally. Update it to match the
+   real size shown on the GitHub release page.
 
-   Note: this file is ~150MB and will be included in your git repo and
-   Vercel deployment as-is. If you outgrow Vercel's size limits or want
-   faster builds, host it externally (GitHub Releases, Cloudflare R2, S3)
-   and point `RELEASE.file` at that URL instead, no other code changes
-   needed.
+   (If you ever move the file back into `public/` instead, the size
+   updates itself automatically at build time, see `vite.config.js` and
+   `scripts/installerSize.mjs`. No code change needed either way.)
 2. **Update the release info** in `src/App.jsx` (`RELEASE` object at the top):
-   `version` and `updated` for each new build.
+   `version`, `size`, and `updated` for each new build.
 3. When Linux/Android builds ship, open `src/App.jsx` and change that
    platform's `status` from `"soon"` to `"available"`, then add its
    `file` path the same way.
