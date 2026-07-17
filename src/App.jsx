@@ -16,7 +16,7 @@ const RELEASE = {
   requires: "Windows 10 / 11, 64-bit",
   // Hosted on GitHub Releases since the installer is too large for a
   // Vercel deployment or a git commit. Update this after each release.
-  file: "https://github.com/julhariemaddin/aseado-download-page/releases/download/v1.0.0/ASEADO_1.0.0_x64-setup.exe",
+  file: "https://github.com/julhariemaddin/aseado-download-page/releases/tag/zip-v1.0.0",
 };
 
 const PLATFORMS = [
